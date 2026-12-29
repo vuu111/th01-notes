@@ -2,6 +2,13 @@
 
 Ứng dụng ghi chú di động xây dựng bằng React Native (Expo, JavaScript) với ba màn hình: danh sách ghi chú, chi tiết ghi chú và biểu mẫu thêm/sửa ghi chú.
 
+## Hình ảnh giao diện
+> Ảnh chụp thực tế từ ứng dụng chạy trên **Expo Web (khung màn hình di động 390×844)**.
+
+| Danh sách ghi chú | Chi tiết ghi chú | Biểu mẫu thêm / sửa |
+| :---: | :---: | :---: |
+| ![Danh sách ghi chú](screenshots/01-notes-list.png) | ![Chi tiết ghi chú](screenshots/02-note-detail.png) | ![Biểu mẫu sửa ghi chú](screenshots/03-note-form.png) |
+
 ## Chức năng
 
 ### Đã hoàn thành
