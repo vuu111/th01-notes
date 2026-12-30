@@ -1,4 +1,4 @@
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 function formatFullDate(isoString) {
   if (!isoString) return 'Không rõ thời gian';
@@ -29,18 +29,22 @@ export default function NoteDetailScreen({ note, onBack, onEdit, onDelete }) {
   }
 
   const confirmDelete = () => {
-    Alert.alert(
-      'Xóa ghi chú',
-      `Bạn có chắc muốn xóa ghi chú "${note.title}"?`,
-      [
-        { text: 'Hủy', style: 'cancel' },
-        {
-          text: 'Xóa',
-          style: 'destructive',
-          onPress: () => onDelete(note.id),
-        },
-      ]
-    );
+    const message = `Bạn có chắc muốn xóa ghi chú "${note.title}"?`;
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm?.(message)) {
+        onDelete(note.id);
+      }
+      return;
+    }
+
+    Alert.alert('Xóa ghi chú', message, [
+      { text: 'Hủy', style: 'cancel' },
+      {
+        text: 'Xóa',
+        style: 'destructive',
+        onPress: () => onDelete(note.id),
+      },
+    ]);
   };
 
   return (

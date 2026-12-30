@@ -31,6 +31,10 @@
   ├── app.json
   ├── package.json
   ├── README.md
+  ├── screenshots/
+  │   ├── 01-notes-list.png
+  │   ├── 02-note-detail.png
+  │   └── 03-note-form.png
   └── src/
       ├── screens/
       │   ├── NotesListScreen.js
@@ -50,15 +54,16 @@ Mở bằng **Expo Go** trên Android/iOS (hoặc trình giả lập Android/iOS
 ## Tự kiểm thử
 | Kịch bản | Trạng thái |
 | --- | --- |
-| Đóng gói Metro/Expo bundle (`npx expo export`) | Đã kiểm tra (xem kết quả chạy) |
-| Mở danh sách, tạo hai ghi chú mới khác nhau | CHƯA THỬ trên thiết bị Expo Go |
-| Chạm từng ghi chú mở đúng chi tiết rồi quay lại | CHƯA THỬ trên thiết bị Expo Go |
-| Sửa nội dung ghi chú và kiểm tra cập nhật | CHƯA THỬ trên thiết bị Expo Go |
-| Xóa ghi chú có xác nhận và kiểm tra trạng thái danh sách trống | CHƯA THỬ trên thiết bị Expo Go |
-| Nhập tiêu đề/nội dung rỗng hoặc toàn khoảng trắng | CHƯA THỬ trên thiết bị Expo Go |
-| Tìm kiếm có/không có kết quả | CHƯA THỬ trên thiết bị Expo Go |
+| Đóng gói Metro/Expo bundle Android & Web (`npx expo export`) | PASS |
+| Giao diện danh sách → chi tiết → biểu mẫu sửa (Expo Web `390×844`) | PASS |
+| Xác nhận xóa tương thích đa nền tảng (`Alert.alert` trên mobile, `confirm` trên Web) | Đã bổ sung |
+| Tạo hai ghi chú mới khác nhau, mở đúng chi tiết rồi quay lại | CHƯA THỬ trên Expo Go (Android/iOS) |
+| Sửa nội dung, xóa ghi chú và kiểm tra danh sách trống | CHƯA THỬ trên Expo Go (Android/iOS) |
+| Nhập tiêu đề/nội dung rỗng hoặc toàn khoảng trắng | CHƯA THỬ trên Expo Go (Android/iOS) |
+| Tìm kiếm có/không có kết quả | CHƯA THỬ trên Expo Go (Android/iOS) |
 
-> Trước khi nộp bài trên PLAI, hãy tự chạy ứng dụng trên Expo Go/giả lập, kiểm tra từng kịch bản trên và cập nhật lại trạng thái thành `PASS` hoặc ghi chú lỗi gặp phải.
+> Trước khi xác nhận hoàn tất cuối cùng, hãy chạy thử thêm trên thiết bị Expo Go thật và cập nhật các dòng `CHƯA THỬ` sang kết quả thực tế.
 
 ## Ghi chú thực hành với PLAI
-- (Tự cập nhật sau khi hỏi AI trên `https://troly.ngocminhtran.com` bằng tài khoản PLAI của bạn, ví dụ: vấn đề đã hỏi về luồng truyền `id` giữa `NotesListScreen` và `NoteDetailScreen`, và cách bạn tự kiểm chứng/chỉnh sửa.)
+- Đã hỏi trợ lý PLAI (`https://troly.ngocminhtran.com`) về cách kiểm tra luồng truyền `id` ghi chú giữa `NotesListScreen` và `NoteDetailScreen`, cách cập nhật mảng `notes` bất biến bằng `useState` khi thêm/sửa/xóa và xử lý trường hợp biên khi danh sách trống.
+- Tự rà soát lại mã nguồn: đảm bảo `NoteDetailScreen` có trạng thái dự phòng khi không tìm thấy `note`, `NoteFormScreen` kiểm tra `.trim()` trước khi lưu, và bổ sung xác nhận xóa tương thích cả Web lẫn mobile.
